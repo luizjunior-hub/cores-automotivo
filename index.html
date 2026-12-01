@@ -84,6 +84,22 @@ nav .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--verm)
 .st.on{background:#e8f6ee;color:#167a42}
 .st.enc{background:#fff4e5;color:#9a5b00}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:#1b1d21;color:#fff;border-radius:20px;padding:9px 16px;font-size:13px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.vend{display:block;margin:8px 0 0;background:rgba(255,255,255,.1);border:0;border-radius:8px;color:#fff;font-size:13px;padding:6px 10px}
+.calc{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:14px}
+.calc h2{margin:0;font-size:19px}
+.alerta{background:#fff4e5;border:1px solid #f5d29b;color:#7a4a00;border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid #eef1f3;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--sub);font-weight:600}
+.res td b{font-size:17px}
+.res td:first-child{white-space:normal}
+h4.sub{margin:18px 4px 8px;font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+.tabela{background:#fff;border:1px solid var(--borda);border-radius:12px;overflow-x:auto}
+.tabela tr{cursor:pointer}
+.tabela tr.sel td{background:#eef3f8;font-weight:700}
+td.ruim{color:#9a5b00;background:#fff4e5}
+td.ruim small{display:block;font-size:11px}
 #ios{display:none;background:#fff1f1;border:1px solid #f3c4c4;border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 10px;line-height:1.45}
 </style>
 </head>
@@ -91,9 +107,10 @@ nav .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--verm)
 <header>
   <div class="topo">
     <img src="icons/icon-192.png" alt="">
-    <h1>Cores Automotivas<small>Chiquinho Auto Peças · cores prontas</small></h1>
+    <h1>Cores Automotivas<small>Chiquinho Auto Peças · atendimento às oficinas</small></h1>
     <button id="instalar" type="button">Instalar</button>
   </div>
+  <button class="vend" id="vend-btn" type="button">Escolha seu vendedor</button>
   <label class="busca">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Cor, montadora ou código (NH583M)" autocomplete="off" aria-label="Buscar por nome, montadora ou código">
@@ -108,8 +125,17 @@ nav .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--verm)
     <p class="cont" id="cont"></p>
     <div id="lista-cores"></div>
     <div class="cartao"><b>Não achou a cor?</b> Na loja preparamos a cor exata na máquina, pelo código da montadora ou por amostra. Mande o modelo, o ano e uma foto da plaqueta.
-      <div class="btns"><a class="btn wa" id="preparar" target="_blank" rel="noopener">Pedir cor preparada no WhatsApp</a></div></div>
+      <div class="btns"><button class="btn wa" type="button" id="preparar">Pedir cor preparada ao vendedor</button></div></div>
     <p class="aviso">O círculo ao lado de cada cor indica só a família (prata, vermelho, azul…), não o tom exato. Confira sempre pelo código da plaqueta e faça um teste antes de pintar. Disponibilidade e preço são confirmados pelo vendedor.</p>
+  </section>
+
+  <section class="view" id="v-cat" hidden>
+    <div id="cat-lista">
+      <label class="campo"><span>Catálise e diluição · vernizes e primers</span><input id="cat-q" type="search" placeholder="Buscar produto (ex.: CC900, P30, 8500)" autocomplete="off"></label>
+      <div class="filtros" id="cat-chips" style="padding:0 0 10px"></div>
+      <div id="cat-itens"></div>
+    </div>
+    <div id="cat-det" hidden></div>
   </section>
 
   <section class="view" id="v-lista" hidden>
@@ -121,6 +147,7 @@ nav .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--verm)
 
 <nav>
   <button type="button" data-v="cores" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></svg>Cores</button>
+  <button type="button" data-v="cat"><svg viewBox="0 0 24 24"><path d="M5 21h14M7 21l1-9h8l1 9M9 12V7h6v5M10 7V3h4v4"/></svg>Catálise</button>
   <button type="button" data-v="lista"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Meu pedido<span class="badge" id="b-lista"></span></button>
 </nav>
 
@@ -129,6 +156,7 @@ nav .badge{position:absolute;top:7px;left:calc(50% + 6px);background:var(--verm)
 <div id="toast" role="status"></div>
 
 <script src="cores.js"></script>
+<script src="catalise.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

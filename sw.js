@@ -1,8 +1,8 @@
 // Guarda o app no celular para funcionar sem internet na obra.
 // Com internet o app sempre pega a versão mais nova; a cópia guardada só é usada sem sinal.
-const VERSAO = 'cores-auto-v1';
+const VERSAO = 'cores-auto-v2';
 const ARQUIVOS = [
-  './', './index.html', './app.js', './cores.js', './manifest.webmanifest',
+  './', './index.html', './app.js', './cores.js', './catalise.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
 
