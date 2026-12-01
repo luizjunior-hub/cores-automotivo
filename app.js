@@ -18,8 +18,9 @@
     if (!vend) { escolherVendedor(function () { abrirWA(t); }); return; }
     window.open('https://wa.me/' + VENDEDORES[vend].tel + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
   }
+  function fone(k) { var t = VENDEDORES[k].tel.slice(2); return '(' + t.slice(0, 2) + ') ' + t.slice(2, 7) + '-' + t.slice(7); }
   function mostrarVendedor() {
-    $('vend-btn').innerHTML = vend ? 'Seu vendedor: <b>' + VENDEDORES[vend].nome + '</b> · trocar' : '<b>Escolha seu vendedor</b>';
+    $('vend-btn').innerHTML = vend ? 'Vendedor: <b>' + VENDEDORES[vend].nome + ' · ' + fone(vend) + '</b> · trocar' : '<b>Escolha seu vendedor</b>';
   }
   var depoisDeEscolher = null;
   function escolherVendedor(depois) {
@@ -27,7 +28,7 @@
     $('sheet').innerHTML = '<div class="cab" style="grid-template-columns:1fr 36px"><h3 id="s-nome">Quem atende a sua oficina?</h3><button class="x" type="button" data-a="fechar" aria-label="Fechar">×</button></div>' +
       '<p style="color:var(--sub);font-size:13.5px;margin:6px 0 4px">Os pedidos e dúvidas vão direto para o WhatsApp do vendedor escolhido. Dá para trocar quando quiser.</p><div class="btns">' +
       Object.keys(VENDEDORES).map(function (k) {
-        return '<button class="btn' + (k === vend ? '' : ' sec') + '" type="button" data-vend="' + k + '">' + VENDEDORES[k].nome + (k === vend ? ' ✓' : '') + '</button>';
+        return '<button class="btn' + (k === vend ? '' : ' sec') + '" type="button" data-vend="' + k + '">' + VENDEDORES[k].nome + ' · WhatsApp ' + fone(k) + (k === vend ? ' ✓' : '') + '</button>';
       }).join('') + '</div>';
     atual = null; mostrarSheet();
   }
@@ -69,7 +70,7 @@
   $('obra').value = localStorage.getItem('veiculo') || '';
   function gravar() { localStorage.setItem('pedido', JSON.stringify(pedido)); localStorage.setItem('veiculo', $('obra').value); }
 
-  var filtro = { tipo: '', mont: '', online: false };
+  var filtro = { tipo: '', mont: '' };
 
   // ---------- filtros ----------
   function filtros() {
@@ -79,14 +80,12 @@
     });
     h += '<select class="chip' + (filtro.mont ? ' on' : '') + '" id="mont" aria-label="Montadora"><option value="">Montadora</option>' +
       MONTADORAS.map(function (m) { return '<option' + (m === filtro.mont ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select>';
-    h += '<button class="chip" id="online" aria-pressed="' + filtro.online + '">Compra online</button>';
     $('filtros').innerHTML = h;
   }
   $('filtros').addEventListener('click', function (e) {
     var b = e.target.closest('[data-tipo]');
-    if (b) { filtro.tipo = b.dataset.tipo; }
-    else if (e.target.id === 'online') { filtro.online = !filtro.online; }
-    else return;
+    if (!b) return;
+    filtro.tipo = b.dataset.tipo;
     filtros(); desenhar();
   });
   $('filtros').addEventListener('change', function (e) {
@@ -103,7 +102,6 @@
     CORES.forEach(function (c) {
       if (filtro.mont && c.m !== filtro.mont) return;
       if (filtro.tipo && c.tipos.indexOf(filtro.tipo) < 0) return;
-      if (filtro.online && !c.o.some(function (o) { return o.u; })) return;
       if (q && c.busca.indexOf(q) < 0 && !(qc.length >= 2 && c.codc.indexOf(qc) > -1)) return;
       n++;
       var L = norm(c.n).charAt(0).toUpperCase();
@@ -136,10 +134,9 @@
       (c.a ? '<span>Acabamento</span><b>' + esc(c.a) + '</b>' : '') + '</div><h4>Opções disponíveis</h4>';
     c.o.forEach(function (o, i) {
       var na = pedido.some(function (p) { return p.id === id && p.op === i; });
-      h += '<div class="op"><b>' + esc(o.l) + (o.u ? '<span class="st on">Compra online</span>' : '<span class="st enc">Sob encomenda</span>') + '</b>' +
-        '<small>' + (o.c ? 'Cód. loja ' + esc(o.c) : 'Código da loja: consultar') + (o.u ? '' : ' · o vendedor confirma preço e prazo') + '</small><div class="acoes">' +
-        '<button type="button" class="add' + (na ? ' na' : '') + '" data-op="' + i + '">' + (na ? '✓ No pedido' : '+ Pedido') + '</button>' +
-        (o.u ? '<a href="' + esc(o.u) + '" target="_blank" rel="noopener">Comprar no site</a>' : '') + '</div></div>';
+      h += '<div class="op"><b>' + esc(o.l) + '</b>' +
+        '<small>' + (o.c ? 'Cód. loja ' + esc(o.c) : 'Código da loja: consultar') + ' · preço e prazo com o vendedor</small><div class="acoes">' +
+        '<button type="button" class="add' + (na ? ' na' : '') + '" data-op="' + i + '">' + (na ? '✓ No pedido' : '+ Adicionar ao pedido') + '</button></div></div>';
     });
     h += '<div class="btns"><button class="btn wa" type="button" data-a="perguntar">Perguntar desta cor ao vendedor</button></div>';
     $('sheet').innerHTML = h;

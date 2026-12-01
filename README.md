@@ -12,8 +12,8 @@ Pelo link do vendedor, o app já abre com ele escolhido. Sem link, o pintor esco
 42 tabelas (vernizes e primers) de `Catálise e Diluição-FINAL.pdf`, em `catalise.js`. O pintor digita os ml e o app mostra quanto pesar de cada componente (proporção da tabela) e o total acumulado na balança. Células do PDF fora da proporção aparecem com ⚠ e o valor proporcional ao lado.
 
 - Busca por nome, montadora ou código da plaqueta (ex.: NH583M, com ou sem espaço).
-- Filtros por linha (Poliéster, PU, Esmalte, Laca), montadora e "compra online".
-- Cada opção mostra cód. loja, se tem compra online (link do site) ou se é sob encomenda.
+- Filtros por linha (Poliéster, PU, Esmalte, Laca) e montadora.
+- Cada opção mostra linha, embalagem e cód. loja. Sem links de compra: todo contato vai para o vendedor.
 - Pedido com vários itens enviado de uma vez pelo WhatsApp, no formato que o vendedor usa.
 - Instala no celular e funciona sem internet. O pedido fica salvo só no celular.
 - O círculo de cor indica apenas a família da cor (pelo nome), não o tom exato.
